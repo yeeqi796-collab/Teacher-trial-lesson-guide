@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>25-Minute Trial Lesson Guide · Free English</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:ital,wght@0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --lavender: #7F77DD;
+    --lavender-light: #EEEDFE;
+    --lavender-mid: #534AB7;
+    --lavender-dark: #3C3489;
+    --lemon: #F5E642;
+    --lemon-mid: #D4C510;
+    --teal: #1D9E75;
+    --teal-light: #E1F5EE;
+    --teal-dark: #085041;
+    --amber: #BA7517;
+    --amber-light: #FAEEDA;
+    --amber-dark: #633806;
+    --coral: #D85A30;
+    --coral-light: #FAECE7;
+    --coral-dark: #712B13;
+    --beige: #F8F6F1;
+    --ink: #1a1a2e;
+    --ink-mid: #3d3d5c;
+    --muted: #7a7a9a;
+    --border: rgba(127,119,221,0.18);
+    --border-soft: rgba(127,119,221,0.10);
+    --white: #ffffff;
+    --radius: 12px;
+    --radius-sm: 8px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--beige);
+    color: var(--ink);
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  .site-header {
+    background: var(--ink);
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 56px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+  }
+  .logo-mark {
+    width: 28px; height: 28px;
+    background: var(--lavender);
+    border-radius: 7px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 600; color: #fff;
+    font-family: 'Lora', serif;
+  }
+  .logo-text {
+    font-size: 14px; font-weight: 500;
+    color: #fff; letter-spacing: 0.01em;
+  }
+  .header-tag {
+    font-size: 12px; color: rgba(255,255,255,0.45);
+    letter-spacing: 0.04em; text-transform: uppercase;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--ink);
+    padding: 3.5rem 2rem 4rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 60% 50% at 50% 100%, rgba(127,119,221,0.22) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-eyebrow {
+    display: inline-block;
+    background: rgba(127,119,221,0.18);
+    border: 1px solid rgba(127,119,221,0.35);
+    color: var(--lavender);
+    font-size: 11px; font-weight: 500;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 4px 14px; border-radius: 20px;
+    margin-bottom: 1.25rem;
+  }
+  .hero h1 {
+    font-family: 'Lora', serif;
+    font-size: clamp(1.8rem, 5vw, 2.8rem);
+    font-weight: 500;
+    color: #fff;
+    line-height: 1.2;
+    margin-bottom: 0.75rem;
+    position: relative;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--lemon);
+  }
+  .hero-sub {
+    font-size: 15px; color: rgba(255,255,255,0.55);
+    max-width: 480px; margin: 0 auto 2rem;
+    line-height: 1.65;
+  }
+
+  /* ── STUDENT CARD ── */
+  .student-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: var(--radius);
+    padding: 1rem 1.5rem;
+    max-width: 440px;
+    margin: 0 auto;
+    display: flex; gap: 14px; align-items: flex-start;
+    text-align: left;
+    position: relative;
+  }
+  .student-avatar {
+    width: 42px; height: 42px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--lavender) 0%, var(--lavender-mid) 100%);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Lora', serif; font-size: 16px; color: #fff;
+    flex-shrink: 0;
+  }
+  .student-info { flex: 1; }
+  .student-name { font-size: 14px; font-weight: 500; color: #fff; margin-bottom: 2px; }
+  .student-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+  .tag {
+    font-size: 11px; padding: 2px 8px;
+    border-radius: 20px; font-weight: 500;
+  }
+  .tag-purple { background: rgba(127,119,221,0.25); color: #b0aaf5; }
+  .tag-teal   { background: rgba(29,158,117,0.2); color: #5dd4a8; }
+  .tag-amber  { background: rgba(186,117,23,0.25); color: #f0b84a; }
+
+  /* ── TIMELINE BAR ── */
+  .timeline-section { padding: 2rem 2rem 0; max-width: 860px; margin: 0 auto; }
+  .timeline-bar {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    gap: 6px;
+    margin-bottom: 2.5rem;
+  }
+  .tl-cell {
+    border-radius: var(--radius-sm);
+    padding: 12px 14px;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+    border: 1.5px solid transparent;
+  }
+  .tl-cell:hover { transform: translateY(-2px); box-shadow: 0 4px 16px rgba(0,0,0,0.08); }
+  .tl-cell.active { border-color: currentColor; }
+  .tl-c1 { background: var(--teal-light); }
+  .tl-c2 { background: var(--lavender-light); }
+  .tl-c3 { background: var(--amber-light); }
+  .tl-c4 { background: var(--coral-light); }
+  .tl-phase { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 3px; }
+  .tl-c1 .tl-phase { color: var(--teal-dark); }
+  .tl-c2 .tl-phase { color: var(--lavender-dark); }
+  .tl-c3 .tl-phase { color: var(--amber-dark); }
+  .tl-c4 .tl-phase { color: var(--coral-dark); }
+  .tl-label { font-size: 13px; font-weight: 500; color: var(--ink); margin-bottom: 2px; }
+  .tl-time { font-size: 11px; color: var(--muted); }
+
+  /* ── PHASES ── */
+  .phases { max-width: 860px; margin: 0 auto; padding: 0 2rem 4rem; display: flex; flex-direction: column; gap: 16px; }
+
+  .phase-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    border: 1px solid var(--border-soft);
+    overflow: hidden;
+    transition: box-shadow 0.2s;
+  }
+  .phase-card:hover { box-shadow: 0 4px 24px rgba(127,119,221,0.1); }
+
+  .phase-head {
+    display: flex; align-items: center; gap: 12px;
+    padding: 16px 20px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .phase-num {
+    width: 28px; height: 28px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 600; flex-shrink: 0;
+  }
+  .ph1 .phase-num { background: var(--teal-light); color: var(--teal-dark); }
+  .ph2 .phase-num { background: var(--lavender-light); color: var(--lavender-dark); }
+  .ph3 .phase-num { background: var(--amber-light); color: var(--amber-dark); }
+  .ph4 .phase-num { background: var(--coral-light); color: var(--coral-dark); }
+
+  .phase-titles { flex: 1; }
+  .phase-title { font-size: 15px; font-weight: 500; }
+  .phase-subtitle { font-size: 12px; color: var(--muted); margin-top: 1px; }
+
+  .phase-badge {
+    font-size: 11px; font-weight: 500; padding: 3px 10px;
+    border-radius: 20px; white-space: nowrap;
+  }
+  .ph1 .phase-badge { background: var(--teal-light); color: var(--teal-dark); }
+  .ph2 .phase-badge { background: var(--lavender-light); color: var(--lavender-dark); }
+  .ph3 .phase-badge { background: var(--amber-light); color: var(--amber-dark); }
+  .ph4 .phase-badge { background: var(--coral-light); color: var(--coral-dark); }
+
+  .chevron { font-size: 11px; color: var(--muted); transition: transform 0.25s; }
+  .chevron.open { transform: rotate(180deg); }
+
+  .phase-body { display: none; border-top: 1px solid var(--border-soft); }
+  .phase-body.open { display: block; }
+
+  .goal-strip {
+    padding: 10px 20px;
+    font-size: 12px; color: var(--muted);
+    border-bottom: 1px solid var(--border-soft);
+  }
+  .goal-strip strong { color: var(--ink); font-weight: 500; }
+
+  /* ── QUESTIONS ── */
+  .q-list { padding: 4px 20px 4px; }
+  .q-item { padding: 14px 0; border-bottom: 1px solid var(--border-soft); }
+  .q-item:last-child { border-bottom: none; }
+
+  .q-header { display: flex; align-items: baseline; gap: 10px; margin-bottom: 6px; }
+  .q-label {
+    font-size: 10px; font-weight: 600; text-transform: uppercase;
+    letter-spacing: 0.06em; white-space: nowrap;
+  }
+  .ph1 .q-label { color: var(--teal); }
+  .ph2 .q-label { color: var(--lavender-mid); }
+  .ph3 .q-label { color: var(--amber); }
+  .ph4 .q-label { color: var(--coral); }
+
+  .q-text {
+    font-size: 14px; line-height: 1.65; color: var(--ink);
+    font-family: 'Lora', serif; font-style: italic;
+    background: var(--beige);
+    border-left: 3px solid var(--border);
+    padding: 10px 14px;
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    margin-bottom: 6px;
+  }
+  .q-tip {
+    font-size: 12px; color: var(--muted);
+    padding-left: 2px;
+    display: flex; gap: 6px; align-items: flex-start;
+  }
+  .q-tip::before { content: '→'; color: var(--lavender); flex-shrink: 0; }
+
+  /* ── OPTION CARD ── */
+  .option-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 10px 0 4px; }
+  .option-card {
+    background: var(--beige);
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius-sm);
+    padding: 12px 14px;
+  }
+  .option-label {
+    font-size: 10px; font-weight: 600; text-transform: uppercase;
+    letter-spacing: 0.05em; color: var(--amber); margin-bottom: 6px;
+  }
+  .option-text { font-family: 'Lora', serif; font-style: italic; font-size: 13px; line-height: 1.6; color: var(--ink); }
+
+  /* ── FEEDBACK STEPS ── */
+  .feedback-steps { display: flex; flex-direction: column; gap: 8px; margin: 10px 0 4px; }
+  .fb-step {
+    display: flex; gap: 12px; align-items: flex-start;
+    background: var(--beige);
+    border-radius: var(--radius-sm);
+    padding: 10px 14px;
+  }
+  .fb-icon {
+    width: 24px; height: 24px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 600; flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .fb-icon-1 { background: #E1F5EE; color: #085041; }
+  .fb-icon-2 { background: var(--lavender-light); color: var(--lavender-dark); }
+  .fb-icon-3 { background: var(--amber-light); color: var(--amber-dark); }
+  .fb-content { flex: 1; }
+  .fb-title { font-size: 12px; font-weight: 500; margin-bottom: 2px; }
+  .fb-desc { font-size: 12px; color: var(--muted); line-height: 1.55; }
+
+  /* ── PRO TIP ── */
+  .pro-tip {
+    margin: 0 20px 20px;
+    background: linear-gradient(135deg, var(--lavender-light) 0%, rgba(238,237,254,0.4) 100%);
+    border: 1px solid rgba(127,119,221,0.2);
+    border-radius: var(--radius-sm);
+    padding: 14px 16px;
+    display: flex; gap: 12px;
+  }
+  .tip-spark {
+    font-size: 18px; flex-shrink: 0; margin-top: 1px;
+  }
+  .tip-body { flex: 1; }
+  .tip-label {
+    font-size: 10px; font-weight: 600; text-transform: uppercase;
+    letter-spacing: 0.06em; color: var(--lavender-mid); margin-bottom: 4px;
+  }
+  .tip-text { font-size: 13px; color: var(--ink-mid); line-height: 1.6; }
+  .tip-text strong { color: var(--ink); font-weight: 500; }
+
+  /* ── MAGIC MOMENT ── */
+  .magic-section {
+    max-width: 860px; margin: 0 auto 4rem; padding: 0 2rem;
+  }
+  .magic-card {
+    background: var(--ink);
+    border-radius: var(--radius);
+    padding: 2rem 2.5rem;
+    display: flex; gap: 2rem; align-items: center;
+    position: relative; overflow: hidden;
+  }
+  .magic-card::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 40% 80% at 90% 50%, rgba(245,230,66,0.12) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .magic-icon {
+    font-size: 40px; flex-shrink: 0;
+  }
+  .magic-body { flex: 1; }
+  .magic-label {
+    font-size: 10px; font-weight: 600; text-transform: uppercase;
+    letter-spacing: 0.08em; color: var(--lemon); margin-bottom: 6px;
+  }
+  .magic-title {
+    font-family: 'Lora', serif; font-size: 17px; color: #fff;
+    margin-bottom: 6px;
+  }
+  .magic-text { font-size: 13px; color: rgba(255,255,255,0.55); line-height: 1.65; }
+  .magic-text strong { color: rgba(255,255,255,0.85); font-weight: 500; }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    padding: 2rem;
+    font-size: 12px; color: var(--muted);
+    border-top: 1px solid var(--border-soft);
+  }
+  footer span { color: var(--lavender); font-weight: 500; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 600px) {
+    .timeline-bar { grid-template-columns: 1fr 1fr; }
+    .option-grid { grid-template-columns: 1fr; }
+    .magic-card { flex-direction: column; text-align: center; padding: 1.5rem; }
+    .hero { padding: 2.5rem 1.5rem 3rem; }
+    .phases, .timeline-section, .magic-section { padding-left: 1rem; padding-right: 1rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <a class="logo" href="#">
+    <div class="logo-mark">F</div>
+    <span class="logo-text">Free English</span>
+  </a>
+  <span class="header-tag">Teacher Resource</span>
+</header>
+
+<section class="hero">
+  <div class="hero-eyebrow">Trial Lesson Playbook</div>
+  <h1>Your perfect<br><em>25-minute</em> first class</h1>
+  <p class="hero-sub">A step-by-step guide designed to help your student feel heard, safe, and genuinely excited to continue learning.</p>
+  <div class="student-card">
+    <div class="student-avatar">Y</div>
+    <div class="student-info">
+      <div class="student-name">Today's student profile</div>
+      <div class="student-tags">
+        <span class="tag tag-purple">Age 26, female</span>
+        <span class="tag tag-teal">Psychology MSc · Ireland</span>
+        <span class="tag tag-amber">Goal: express herself better</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="timeline-section">
+  <div class="timeline-bar">
+    <div class="tl-cell tl-c1" onclick="scrollTo('ph1')">
+      <div class="tl-phase">Phase 1</div>
+      <div class="tl-label">Warm-Up</div>
+      <div class="tl-time">0 – 5 min</div>
+    </div>
+    <div class="tl-cell tl-c2" onclick="scrollTo('ph2')">
+      <div class="tl-phase">Phase 2</div>
+      <div class="tl-label">Discover</div>
+      <div class="tl-time">5 – 15 min</div>
+    </div>
+    <div class="tl-cell tl-c3" onclick="scrollTo('ph3')">
+      <div class="tl-phase">Phase 3</div>
+      <div class="tl-label">Practice</div>
+      <div class="tl-time">15 – 22 min</div>
+    </div>
+    <div class="tl-cell tl-c4" onclick="scrollTo('ph4')">
+      <div class="tl-phase">Phase 4</div>
+      <div class="tl-label">Close</div>
+      <div class="tl-time">22 – 25 min</div>
+    </div>
+  </div>
+</section>
+
+<main class="phases">
+
+  <!-- PHASE 1 -->
+  <div class="phase-card ph1" id="ph1">
+    <div class="phase-head" onclick="toggle(this)">
+      <div class="phase-num">1</div>
+      <div class="phase-titles">
+        <div class="phase-title">Warm-Up & Building Safety</div>
+        <div class="phase-subtitle">Help her relax — no test, just a conversation</div>
+      </div>
+      <span class="phase-badge">0 – 5 min</span>
+      <span class="chevron open">▼</span>
+    </div>
+    <div class="phase-body open">
+      <div class="goal-strip">🎯 Goal: <strong>Remove the anxiety of being "evaluated." Make her feel this is a safe, judgment-free space.</strong></div>
+      <div class="q-list">
+
+        <div class="q-item">
+          <div class="q-header"><span class="q-label">Opening</span></div>
+          <div class="q-text">"Hi! I'm so happy to meet you. Before we start, I just want you to know — this is a completely safe space. There are no right or wrong answers here. We're just having a real conversation!"</div>
+          <div class="q-tip">Set the tone right away. A warm, genuine smile makes a bigger difference than anything you say.</div>
+        </div>
+
+        <div class="q-item">
+          <div class="q-header"><span class="q-label">Q1 · Connect</span></div>
+          <div class="q-text">"So you're studying in Ireland right now — that's amazing! What's your favourite thing about living there so far?"</div>
+          <div class="q-tip">She's talking about something familiar and positive. Watch her natural pace and notice which words she reaches for.</div>
+        </div>
+
+        <div class="q-item">
+          <div class="q-header"><span class="q-label">Q2 · Follow-up</span></div>
+          <div class="q-text">"How long have you been there? Is this your first time living abroad?"</div>
+          <div class="q-tip">Short, easy questions to warm her up. Use your follow-up to model how to extend an answer naturally.</div>
+        </div>
+
+      </div>
+      <div class="pro-tip">
+        <span class="tip-spark">💡</span>
+        <div class="tip-body">
+          <div class="tip-label">Teacher tip</div>
+          <div class="tip-text">After she answers Q1, <strong>share something small about yourself too</strong> — maybe one thing you find fascinating about Ireland. This turns a Q&A into a real exchange and makes her feel less like a student being assessed.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PHASE 2 -->
+  <div class="phase-card ph2" id="ph2">
+    <div class="phase-head" onclick="toggle(this)">
+      <div class="phase-num">2</div>
+      <div class="phase-titles">
+        <div class="phase-title">Discover Her Needs & Pain Points</div>
+        <div class="phase-subtitle">Find out exactly where she gets stuck</div>
+      </div>
+      <span class="phase-badge">5 – 15 min</span>
+      <span class="chevron open">▼</span>
+    </div>
+    <div class="phase-body open">
+      <div class="goal-strip">🎯 Goal: <strong>Understand her real struggles — academic, social, or emotional — so you can personalise every future lesson.</strong></div>
+      <div class="q-list">
+
+        <div class="q-item">
+          <div class="q-header"><span class="q-label">Q3 · Core pain</span></div>
+          <div class="q-text">"You mentioned wanting to express yourself better in English — can you tell me more? Like, in what situations does it feel hardest?"</div>
+          <div class="q-tip">Common answers: speaking in seminars, talking to her supervisor, everyday social situations, or academic writing. Let her describe one in detail.</div>
+        </div>
+
+        <div class="q-item">
+          <div class="q-header"><span class="q-label">Q4 · Real story</span></div>
+          <div class="q-text">"Have you ever had a moment where you knew exactly what you wanted to say in Chinese, but just couldn't find the right words in English? Can you tell me about one time that happened?"</div>
+          <div class="q-tip">Asking for a story — not a summary — lets you observe her narrative structure, vocabulary gaps, and where she hesitates.</div>
+        </div>
+
+        <div class="q-item">
+          <div class="q-header"><span class="q-label">Q5 · Priority check</span></div>
+          <div class="q-text">"Between academic settings — like seminars or speaking with your supervisor — and everyday social life, which one feels more important to you right now?"</div>
+          <div class="q-tip">This helps you know where to focus first. Don't assume; let her decide her own priority.</div>
+        </div>
+
+        <div class="q-item">
+          <div class="q-header"><span class="q-label">Q6 · The identity question ✨</span></div>
+          <div class="q-text">"You're studying psychology — you probably know that language and identity are deeply connected. Do you ever feel like you're a slightly <em>different version of yourself</em> when you speak English?"</div>
+          <div class="q-tip">This is the most powerful question in the lesson. It goes beyond language skill and touches something real. She will almost certainly say "yes, exactly!" — and your connection deepens immediately.</div>
+        </div>
+
+        <div class="q-item">
+          <div class="q-header"><span class="q-label">Q7 · Future vision</span></div>
+          <div class="q-text">"If your English speaking improved significantly over the next 3 months, what would be different in your daily life?"</div>
+          <div class="q-tip">This is not just a needs assessment — it activates her motivation. Let her paint the picture herself. The more vivid, the better.</div>
+        </div>
+
+      </div>
+      <div class="pro-tip">
+        <span class="tip-spark">🔑</span>
+        <div class="tip-body">
+          <div class="tip-label">Key technique</div>
+          <div class="tip-text">After every answer, <strong>paraphrase what she said before moving on</strong>. For example: "That makes so much sense — so you feel confident with grammar, but you freeze when you need to respond quickly in a seminar, right?" This makes her feel truly heard, and it's excellent modelling too.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PHASE 3 -->
+  <div class="phase-card ph3" id="ph3">
+    <div class="phase-head" onclick="toggle(this)">
+      <div class="phase-num">3</div>
+      <div class="phase-titles">
+        <div class="phase-title">Real Practice — Give Her a Win</div>
+        <div class="phase-subtitle">Let her speak, then show her how to say it even better</div>
+      </div>
+      <span class="phase-badge">15 – 22 min</span>
+      <span class="chevron open">▼</span>
+    </div>
+    <div class="phase-body open">
+      <div class="goal-strip">🎯 Goal: <strong>She should leave this phase feeling "I already got better in one lesson." That feeling is what converts a trial into a commitment.</strong></div>
+      <div class="q-list">
+
+        <div class="q-item">
+          <div class="q-header"><span class="q-label">Set-up</span></div>
+          <div class="q-text">"Now let's try something fun. I'll give you a topic, and I'd love to hear you talk about it for about 1–2 minutes. Don't worry about being perfect — I'll just listen carefully, and I'll share some helpful feedback afterwards. Sound good?"</div>
+          <div class="q-tip">Keep it light. "Fun" and "helpful" matter more than "correct" at this stage.</div>
+        </div>
+
+        <div class="q-item">
+          <div class="q-header"><span class="q-label">Choose a topic</span></div>
+          <p style="font-size:12px;color:var(--muted);margin-bottom:8px;padding-top:2px">Pick the one that matches what she told you in Phase 2:</p>
+          <div class="option-grid">
+            <div class="option-card">
+              <div class="option-label">If her pain is academic</div>
+              <div class="option-text">"Tell me about your thesis topic or a psychology concept you find fascinating — explain it like you're talking to a smart friend, not a professor."</div>
+            </div>
+            <div class="option-card">
+              <div class="option-label">If her pain is social</div>
+              <div class="option-text">"Tell me about something that made you really happy, or really frustrated, this week. Take as much time as you need."</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="q-item">
+          <div class="q-header"><span class="q-label">Feedback framework</span></div>
+          <p style="font-size:12px;color:var(--muted);margin-bottom:8px;padding-top:2px">After she finishes, give feedback in exactly this order:</p>
+          <div class="feedback-steps">
+            <div class="fb-step">
+              <div class="fb-icon fb-icon-1">①</div>
+              <div class="fb-content">
+                <div class="fb-title">Highlight one strength (specific and genuine)</div>
+                <div class="fb-desc">Not "great job!" — something real. E.g. "I loved how you used the word 'overwhelming' there — that was exactly the right word."</div>
+              </div>
+            </div>
+            <div class="fb-step">
+              <div class="fb-icon fb-icon-2">②</div>
+              <div class="fb-content">
+                <div class="fb-title">Offer one upgrade</div>
+                <div class="fb-desc">Give her one concrete, useful expression. E.g. "Instead of 'it's very hard', you could say 'it's quite a challenge' — it sounds more natural."</div>
+              </div>
+            </div>
+            <div class="fb-step">
+              <div class="fb-icon fb-icon-3">③</div>
+              <div class="fb-content">
+                <div class="fb-title">Model it, then have her repeat</div>
+                <div class="fb-desc">Say the upgraded sentence yourself, then ask her to say it back. She will feel the improvement instantly — that's the magic moment.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- PHASE 4 -->
+  <div class="phase-card ph4" id="ph4">
+    <div class="phase-head" onclick="toggle(this)">
+      <div class="phase-num">4</div>
+      <div class="phase-titles">
+        <div class="phase-title">Wrap-Up & Shared Next Step</div>
+        <div class="phase-subtitle">Leave her with direction, not just a good feeling</div>
+      </div>
+      <span class="phase-badge">22 – 25 min</span>
+      <span class="chevron open">▼</span>
+    </div>
+    <div class="phase-body open">
+      <div class="goal-strip">🎯 Goal: <strong>She should know exactly what she'll work on, and feel excited — not pressured — about continuing.</strong></div>
+      <div class="q-list">
+
+        <div class="q-item">
+          <div class="q-header"><span class="q-label">Q8 · Reflection</span></div>
+          <div class="q-text">"How did that feel? Was there anything that surprised you about the experience today?"</div>
+          <div class="q-tip">This gives her space to process, and gives you real feedback. Listen carefully — she might say something that tells you everything about how to teach her.</div>
+        </div>
+
+        <div class="q-item">
+          <div class="q-header"><span class="q-label">Q9 · Commitment check</span></div>
+          <div class="q-text">"How much time do you think you could realistically commit to speaking practice each week?"</div>
+          <div class="q-tip">No pressure, just planning. This naturally leads into a conversation about her ideal schedule and course format.</div>
+        </div>
+
+        <div class="q-item">
+          <div class="q-header"><span class="q-label">Closing summary</span></div>
+          <div class="q-text">"Based on what you shared today, I think your biggest opportunity is [X — be specific]. If we work together consistently, I'm confident you'll feel the difference very quickly. I'd genuinely love to be part of your journey."</div>
+          <div class="q-tip">Fill in [X] with something real she told you. Generic closings feel like sales scripts. A specific, personal observation feels like a teacher who actually listened.</div>
+        </div>
+
+      </div>
+      <div class="pro-tip">
+        <span class="tip-spark">📩</span>
+        <div class="tip-body">
+          <div class="tip-label">After the lesson</div>
+          <div class="tip-text">Send her a short message after class. Write <strong>one sentence she said</strong>, followed by the upgraded version you gave her. Example: <em>"You said: 'it was very difficult.' Try saying: 'it was quite a challenge' — you nailed it today!"</em> This small gesture is more persuasive than any sales pitch.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<!-- MAGIC MOMENT -->
+<section class="magic-section">
+  <div class="magic-card">
+    <div class="magic-icon">✨</div>
+    <div class="magic-body">
+      <div class="magic-label">The Golden Rule</div>
+      <div class="magic-title">The goal isn't to impress her — it's to make her feel impressive.</div>
+      <div class="magic-text">The best trial lesson isn't one where the teacher performs brilliantly. It's one where <strong>the student walks away feeling seen, understood, and slightly more confident</strong> than when she arrived. If she feels that way, she'll come back.</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Made for <span>Free English</span> · Teacher Resource Guide · Confidential
+</footer>
+
+<script>
+  function toggle(head) {
+    const body = head.nextElementSibling;
+    const chev = head.querySelector('.chevron');
+    const isOpen = body.classList.contains('open');
+    body.classList.toggle('open', !isOpen);
+    chev.classList.toggle('open', !isOpen);
+  }
+
+  function scrollTo(id) {
+    const el = document.getElementById(id);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      // auto-open if closed
+      const body = el.querySelector('.phase-body');
+      const chev = el.querySelector('.chevron');
+      if (!body.classList.contains('open')) {
+        body.classList.add('open');
+        chev.classList.add('open');
+      }
+    }
+  }
+</script>
+
+</body>
+</html>
